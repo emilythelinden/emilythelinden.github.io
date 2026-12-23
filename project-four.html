@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project Four - Emily Linden</title>
+    <title>Cybersecurity Report Style Guide - Emily Linden</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
         
@@ -278,6 +278,36 @@
             margin-bottom: 0;
         }
 
+        /* Sample tables */
+        .content-section h3 {
+            font-size: 20px;
+            margin: 50px 0 15px;
+        }
+
+        .sample-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 14px;
+            color: var(--off-white);
+        }
+
+        .sample-table th,
+        .sample-table td {
+            text-align: left;
+            vertical-align: top;
+            padding: 14px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .file-names td {
+            overflow-wrap: anywhere;
+        }
+
+        .sample-table th {
+            color: var(--lavender);
+        }
+
         /* Navigation to other projects */
         .project-nav {
             background: var(--dark-gray);
@@ -355,6 +385,17 @@
                 padding: 140px 20px 60px;
             }
         }
+
+        @media (max-width: 600px) {
+            .sample-table {
+                font-size: 12px;
+            }
+
+            .sample-table th,
+            .sample-table td {
+                padding: 10px 8px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -366,33 +407,73 @@
     </nav>
 
     <section class="project-hero">
-        <p class="project-meta">Discipline • Year</p>
-        <h1>Project Four</h1>
-        <p class="project-intro">One or two sentences on what this project was.</p>
+        <p class="project-meta">Style guide • Content design</p>
+        <h1>Cybersecurity Report Style Guide</h1>
+        <p class="project-intro">I kept correcting the same issues in cybersecurity reports, so I moved upstream and created a style guide to prevent them.</p>
     </section>
 
     <div class="content-section">
         <p class="section-label">Overview</p>
         <h2>The Challenge</h2>
-        <p>What was the problem, and who had it?</p>
+        <p>I was a technical writer at Bulletproof Solutions, where penetration testers wrote cybersecurity assessment reports for clients. I coordinated the peer review and QA process for those reports, then edited them myself.</p>
+        <p>The same issues kept coming up. Reports used incorrect words and terminology, and files didn't follow the naming process. I was correcting them one report at a time, near the end of the process.</p>
     </div>
 
     <div class="content-section">
         <p class="section-label">Process</p>
         <h2>My Approach</h2>
-        <p>What did you do, and why did you do it that way?</p>
+        <p>I started the style guide on my own initiative.</p>
+        <ul>
+            <li><strong>Interviews:</strong> I spoke with project managers, testers, team leads and senior directors to gather requirements and agree on the rules.</li>
+            <li><strong>Drafts and review:</strong> over several weeks, I sent drafts to subject matter experts and combined their feedback.</li>
+            <li><strong>Publishing:</strong> the final guide was 9 pages and covered terminology, file naming, punctuation and lists.</li>
+        </ul>
     </div>
 
     <div class="content-section">
         <p class="section-label">Key Decisions</p>
         <h2>What I Learned</h2>
-        <p>Which trade-offs did you make?</p>
+        <h3>Fix the pattern, not just the report</h3>
+        <p>I could have kept correcting each report. Writing the rules down gave testers the answers before a report reached me.</p>
+        <h3>Show the right choice next to the wrong one</h3>
+        <p>The terminology section listed terms as "use this" and "not this", so testers could check a word at a glance.</p>
+        <h3>Support the review as well as the writing</h3>
+        <p>The guide led me to create two more tools: a peer review checklist and a QA checklist.</p>
+        <p>I still work this way. When I see the same correction keep coming up, I look for a way to put the guidance where people are already working.</p>
+    </div>
+
+    <div class="content-section">
+        <p class="section-label">Sample</p>
+        <h2>What It Looked Like</h2>
+        <p>I recreated these short samples for this portfolio. The examples and names are invented.</p>
+        <h3>Terminology</h3>
+        <table class="sample-table">
+            <thead><tr><th scope="col">Use this</th><th scope="col">Not this</th><th scope="col">Why</th></tr></thead>
+            <tbody>
+                <tr><td>Log in to the portal.</td><td>Login to the portal.</td><td>"Log in" is the verb. "Login" is the noun.</td></tr>
+                <tr><td>Back up the database.</td><td>Backup the database.</td><td>"Back up" is the verb. "Backup" is the noun.</td></tr>
+                <tr><td>The server is vulnerable to this attack.</td><td>The server is exploited by this attack.</td><td>"Vulnerable" means an attack is possible. "Exploited" means it happened.</td></tr>
+            </tbody>
+        </table>
+        <h3>File names</h3>
+        <p>Separate each part with a hyphen. Use underscores between words within a part.</p>
+        <table class="sample-table file-names">
+            <thead><tr><th scope="col">Use this</th><th scope="col">Not this</th></tr></thead>
+            <tbody>
+                <tr><td>P1042-Maple_Bikes-Web_App_Report-Draft-v1.0.docx</td><td>maple bikes report FINAL (2).docx</td></tr>
+            </tbody>
+        </table>
     </div>
 
     <div class="content-section">
         <p class="section-label">Results</p>
         <h2>Impact</h2>
-        <p>What changed? Use only results you can back up.</p>
+        <ul>
+            <li>More than a dozen penetration testers used the guide.</li>
+            <li>Reports needed fewer corrections during QA.</li>
+            <li>I spent less time editing each report.</li>
+        </ul>
+        <p>These results are what I saw day to day, not formal metrics. This was earlier in my career, before I learned how important it is to track them. I'm better at that now.</p>
     </div>
 
     <section class="project-nav">

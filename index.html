@@ -535,9 +535,9 @@
                     <div class="project-image">⚙️</div>
                 </a>
                 <div class="project-content">
-                    <h3><a href="project-four.html" style="text-decoration: none; color: inherit;">Project Four</a></h3>
-                    <p class="project-meta">Discipline</p>
-                    <p class="project-description">Case study coming soon.</p>
+                    <h3><a href="project-four.html" style="text-decoration: none; color: inherit;">Cybersecurity Report Style Guide</a></h3>
+                    <p class="project-meta">Style guide • Content design</p>
+                    <p class="project-description">How I went from correcting repeated mistakes to preventing them upstream.</p>
                 </div>
             </article>
         </div>
@@ -573,6 +573,7 @@
         </p>
 
         <ul class="contact-list">
+            <li><a href="https://www.linkedin.com/in/emilyannelinden/" target="_blank" rel="noopener">linkedin.com/in/emilyannelinden</a></li>
             <li><a href="https://github.com/emilythelinden" target="_blank" rel="noopener">github.com/emilythelinden</a></li>
         </ul>
     </section>
@@ -581,7 +582,7 @@
         <p>© 2026 Emily Linden • Designed with pixels & purpose</p>
     </footer>
 
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    <script>
         // Mobile menu toggle
         const menuToggle = document.getElementById('menuToggle');
         const navLinks = document.getElementById('navLinks');
@@ -612,4 +613,10 @@
 
         // Scroll progress indicator
         window.addEventListener('scroll', () => {
-            const windowHeight = document.documentEle
+            const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+            document.getElementById('scrollProgress').style.width = progress + '%';
+        });
+    </script>
+</body>
+</html>

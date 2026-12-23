@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Four - Emily Linden</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0A0A0A;
+            --dark-gray: #1A1A1A;
+            --medium-gray: #2A2A2A;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            
+            --lavender: #B8A8F0;
+            --orange: #FF8C61;
+            --blue: #5DADE2;
+            --green: #6EE7B7;
+        }
+
+        body {
+            font-family: 'Monaco', 'Courier New', monospace;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--black);
+            z-index: 1000;
+            border-bottom: 2px solid transparent;
+            background: linear-gradient(var(--black), var(--black)) padding-box,
+                        linear-gradient(90deg, var(--lavender), var(--orange), var(--blue), var(--green)) border-box;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 20px;
+            background: linear-gradient(90deg, var(--lavender), var(--orange), var(--blue), var(--green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .back-link {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: opacity 0.3s;
+        }
+
+        .back-link:hover {
+            opacity: 0.7;
+        }
+
+        /* Hero */
+        .project-hero {
+            padding: 180px 40px 100px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .project-hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--lavender), var(--orange), var(--blue), var(--green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .project-meta {
+            font-size: 14px;
+            color: var(--off-white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            opacity: 0.7;
+        }
+
+        .project-intro {
+            font-size: 20px;
+            line-height: 1.8;
+            color: var(--off-white);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Content sections */
+        .content-section {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+
+        .content-section:nth-child(even) {
+            background: var(--dark-gray);
+        }
+
+        .section-label {
+            font-size: 12px;
+            color: var(--lavender);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .content-section h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .content-section p {
+            font-size: 16px;
+            line-height: 1.9;
+            color: var(--off-white);
+            margin-bottom: 25px;
+        }
+
+        .content-section ul {
+            margin: 25px 0;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .content-section li {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--off-white);
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .content-section li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--lavender);
+        }
+
+        /* Stats grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 30px 20px;
+            border: 2px solid var(--medium-gray);
+            transition: border-color 0.3s;
+        }
+
+        .stat-box:hover {
+            border-color: var(--lavender);
+        }
+
+        .stat-number {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 36px;
+            background: linear-gradient(90deg, var(--lavender), var(--orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--off-white);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Image placeholder */
+        .project-image {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: var(--medium-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            margin: 50px 0;
+            border: 2px solid transparent;
+            background: linear-gradient(var(--medium-gray), var(--medium-gray)) padding-box,
+                        linear-gradient(135deg, var(--lavender), var(--orange), var(--blue), var(--green)) border-box;
+        }
+
+        /* Quote block */
+        .quote-block {
+            background: var(--medium-gray);
+            padding: 40px;
+            margin: 50px 0;
+            border-left: 4px solid var(--lavender);
+        }
+
+        .quote-block p {
+            font-size: 20px;
+            font-style: italic;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .quote-attribution {
+            font-size: 14px;
+            color: var(--off-white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Process steps */
+        .process-steps {
+            margin: 50px 0;
+        }
+
+        .step {
+            margin-bottom: 50px;
+            padding-left: 60px;
+            position: relative;
+        }
+
+        .step-number {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            background: var(--black);
+            border: 2px solid var(--lavender);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 14px;
+            color: var(--lavender);
+        }
+
+        .step:nth-child(2) .step-number { border-color: var(--orange); color: var(--orange); }
+        .step:nth-child(3) .step-number { border-color: var(--blue); color: var(--blue); }
+        .step:nth-child(4) .step-number { border-color: var(--green); color: var(--green); }
+
+        .step h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .step p {
+            margin-bottom: 0;
+        }
+
+        /* Navigation to other projects */
+        .project-nav {
+            background: var(--dark-gray);
+            padding: 80px 40px;
+            text-align: center;
+        }
+
+        .project-nav h3 {
+            font-size: 20px;
+            margin-bottom: 40px;
+            color: var(--off-white);
+        }
+
+        .project-nav-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            padding: 30px;
+            border: 2px solid var(--medium-gray);
+            text-decoration: none;
+            color: var(--white);
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            border-color: var(--lavender);
+            transform: translateY(-5px);
+        }
+
+        .project-card h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            font-size: 12px;
+            color: var(--off-white);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 40px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .project-hero h1 {
+                font-size: 32px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-nav-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-section {
+                padding: 60px 20px;
+            }
+
+            .project-hero {
+                padding: 140px 20px 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">EL</a>
+            <a href="index.html#work" class="back-link">← Back to Work</a>
+        </div>
+    </nav>
+
+    <section class="project-hero">
+        <p class="project-meta">Discipline • Year</p>
+        <h1>Project Four</h1>
+        <p class="project-intro">One or two sentences on what this project was.</p>
+    </section>
+
+    <div class="content-section">
+        <p class="section-label">Overview</p>
+        <h2>The Challenge</h2>
+        <p>What was the problem, and who had it?</p>
+    </div>
+
+    <div class="content-section">
+        <p class="section-label">Process</p>
+        <h2>My Approach</h2>
+        <p>What did you do, and why did you do it that way?</p>
+    </div>
+
+    <div class="content-section">
+        <p class="section-label">Key Decisions</p>
+        <h2>What I Learned</h2>
+        <p>Which trade-offs did you make?</p>
+    </div>
+
+    <div class="content-section">
+        <p class="section-label">Results</p>
+        <h2>Impact</h2>
+        <p>What changed? Use only results you can back up.</p>
+    </div>
+
+    <section class="project-nav">
+        <h3>View More Projects</h3>
+        <div class="project-nav-grid">
+            <a href="project-one.html" class="project-card">
+                <h4>Project One</h4>
+                <p>Discipline</p>
+            </a>
+            <a href="project-two.html" class="project-card">
+                <h4>Project Two</h4>
+                <p>Discipline</p>
+            </a>
+            <a href="project-three.html" class="project-card">
+                <h4>Project Three</h4>
+                <p>Discipline</p>
+            </a>
+        </div>
+    </section>
+    <footer>
+        <p>© 2026 Emily Linden • <a href="index.html" style="color: var(--lavender); text-decoration: none;">Back to Portfolio</a></p>
+    </footer>
+</body>
+</html>

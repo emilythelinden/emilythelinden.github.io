@@ -294,6 +294,28 @@
             margin-bottom: 25px;
         }
 
+        .about-intro {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-photo img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 2px solid transparent;
+            background: linear-gradient(135deg, var(--lavender), var(--orange), var(--blue), var(--green)) border-box;
+        }
+
+        .about-photo figcaption {
+            font-size: 12px;
+            color: var(--off-white);
+            opacity: 0.8;
+            margin-top: 12px;
+        }
+
         .skills-section {
             margin-top: 60px;
         }
@@ -446,6 +468,15 @@
                 font-size: 24px;
             }
 
+            .about-intro {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .about-photo {
+                max-width: 280px;
+            }
+
             .skills-list {
                 grid-template-columns: 1fr;
             }
@@ -573,7 +604,15 @@
     <section id="about" class="about-section">
         <h2>About Me</h2>
         
-        <p>Hi! I'm Emily Linden, a content designer and technical writer.</p>
+        <div class="about-intro">
+            <figure class="about-photo">
+                <img src="emily-age-3.jpg" width="800" height="1000" loading="lazy" alt="Emily at age 3, sitting at a wooden desk and looking up at a chunky beige 1990s computer.">
+                <figcaption>Me, age 3, already reading the docs.</figcaption>
+            </figure>
+            <div>
+                <p>Hi! I'm Emily Linden, a content designer and technical writer.</p>
+            </div>
+        </div>
 
         <div class="skills-section">
             <h3>Skills & Tools</h3>
